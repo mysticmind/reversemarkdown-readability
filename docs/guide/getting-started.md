@@ -3,7 +3,7 @@
 **ReverseMarkdown.Readability** gets the main content of a web page: the article, without
 navigation, ads, sidebars, cookie banners and other page furniture, as clean Markdown, together with
 the page's title, author, publication date and other metadata. It works like Firefox Reader View
-(Readability) and Defuddle, written from scratch on AngleSharp and ReverseMarkdown.
+([Readability](https://github.com/mozilla/readability)) and [Defuddle](https://github.com/kepano/defuddle), written from scratch on AngleSharp and ReverseMarkdown.
 
 ::: warning Early version
 ReverseMarkdown.Readability is an early version (0.x). The API may change before 1.0, and extraction

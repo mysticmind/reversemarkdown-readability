@@ -2,7 +2,7 @@
 
 The result's fields line up with both:
 
-| ReverseMarkdown.Readability | Readability (Firefox Reader View) | Defuddle |
+| ReverseMarkdown.Readability | [Readability](https://github.com/mozilla/readability) (Firefox Reader View) | [Defuddle](https://github.com/kepano/defuddle) |
 |---|---|---|
 | `Markdown` | | `contentMarkdown` |
 | `Html` | `content` | `content` |

@@ -8,7 +8,7 @@ Reader-mode main-content extraction for .NET. Give it the HTML of a web page and
 article as clean Markdown, without navigation, ads, sidebars, cookie banners and other page
 furniture, along with the page's title, author, publication date and other metadata.
 
-It works like Firefox Reader View (Readability) and [Defuddle](https://github.com/kepano/defuddle)
+It works like Firefox Reader View ([Readability](https://github.com/mozilla/readability)) and [Defuddle](https://github.com/kepano/defuddle)
 (the engine behind the Obsidian Web Clipper), written from scratch on
 [AngleSharp](https://anglesharp.github.io/) and [ReverseMarkdown](https://github.com/mysticmind/reversemarkdown-net).
 Useful wherever web pages feed into something else: RAG pipelines, AI agents, article clipping
@@ -52,7 +52,7 @@ Console.WriteLine(article.Markdown);
 
 ## What you get
 
-| Property | Readability (Firefox) | Defuddle |
+| Property | [Readability](https://github.com/mozilla/readability) (Firefox) | [Defuddle](https://github.com/kepano/defuddle) |
 |---|---|---|
 | `Markdown` | | `contentMarkdown` |
 | `Html` | `content` | `content` |
