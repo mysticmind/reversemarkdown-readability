@@ -23,7 +23,7 @@ jobs:
       - name: checkout repo
         uses: actions/checkout@v7
       - name: Install .NET SDKs (8/9/10)
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             8.0.x
