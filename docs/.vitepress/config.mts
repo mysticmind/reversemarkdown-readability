@@ -40,8 +40,6 @@ export default defineConfig({
     siteTitle: '<span class="title-prefix">ReverseMarkdown.</span>Readability',
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
-      { text: 'Steering', link: '/guide/steering' },
-      { text: 'Quality', link: '/guide/quality' },
       {
         text: 'ReverseMarkdown',
         items: [
