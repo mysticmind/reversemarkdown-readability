@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReverseMarkdown.Readability
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReverseMarkdown.Readability.Samples", "..\samples\ReverseMarkdown.Readability.Samples\ReverseMarkdown.Readability.Samples.csproj", "{4CCAFBAA-F194-4672-B56F-592F8601BB1C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReverseMarkdown.Readability.AotSmoke", "..\tools\ReverseMarkdown.Readability.AotSmoke\ReverseMarkdown.Readability.AotSmoke.csproj", "{A7871844-689C-4AD4-ACC1-CF409BF84CC0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{4CCAFBAA-F194-4672-B56F-592F8601BB1C}.Release|x64.Build.0 = Release|Any CPU
 		{4CCAFBAA-F194-4672-B56F-592F8601BB1C}.Release|x86.ActiveCfg = Release|Any CPU
 		{4CCAFBAA-F194-4672-B56F-592F8601BB1C}.Release|x86.Build.0 = Release|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Debug|x64.Build.0 = Debug|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Debug|x86.Build.0 = Debug|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Release|x64.ActiveCfg = Release|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Release|x64.Build.0 = Release|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Release|x86.ActiveCfg = Release|Any CPU
+		{A7871844-689C-4AD4-ACC1-CF409BF84CC0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
