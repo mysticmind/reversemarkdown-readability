@@ -18,3 +18,8 @@ Thumbs.db
 
 # BenchmarkDotNet output
 BenchmarkDotNet.Artifacts/
+
+# VitePress docs site
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

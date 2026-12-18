@@ -10,7 +10,7 @@ It works like Firefox Reader View (Readability) and Defuddle, written from scrat
 
 > **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
 
-Full documentation: [Extract main content](https://mysticmind.github.io/reversemarkdown-net/readability).
+Full documentation: [mysticmind.github.io/reversemarkdown-readability](https://mysticmind.github.io/reversemarkdown-readability/).
 
 ## Install
 

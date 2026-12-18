@@ -23,7 +23,7 @@ and archiving.
 
 > **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
 
-Full documentation: [Extract main content](https://mysticmind.github.io/reversemarkdown-net/readability).
+Full documentation: [mysticmind.github.io/reversemarkdown-readability](https://mysticmind.github.io/reversemarkdown-readability/).
 
 ## Install
 
@@ -82,6 +82,14 @@ foreach (var removal in article.Diagnostics.Removals)
 
 Then steer it with `ContentSelector` (use this element), `RemoveSelectors` (also remove these)
 or `KeepSelectors` (never remove these).
+
+## Documentation
+
+- [Getting started](https://mysticmind.github.io/reversemarkdown-readability/guide/getting-started)
+- [Metadata](https://mysticmind.github.io/reversemarkdown-readability/guide/metadata)
+- [Steering and diagnostics](https://mysticmind.github.io/reversemarkdown-readability/guide/steering)
+- [Coming from Readability or Defuddle](https://mysticmind.github.io/reversemarkdown-readability/guide/comparison)
+- [ReverseMarkdown documentation](https://mysticmind.github.io/reversemarkdown-net/): flavors, configuration and preprocessing, which all apply to the extracted content.
 
 ## Building
 
