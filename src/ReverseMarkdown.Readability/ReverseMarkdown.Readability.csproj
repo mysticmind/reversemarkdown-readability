@@ -10,7 +10,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <PackageId>ReverseMarkdown.Readability</PackageId>
-    <PackageProjectUrl>https://github.com/mysticmind/reversemarkdown-net</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/mysticmind/reversemarkdown-readability</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>readability;reader-mode;reader-view;content-extraction;article-extraction;main-content;boilerplate-removal;html-to-markdown;html2markdown;markdown;metadata;opengraph;json-ld;llm;rag;web-scraping;anglesharp;reversemarkdown</PackageTags>
     <PackageIcon>logo.png</PackageIcon>
@@ -21,7 +21,10 @@
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ReverseMarkdown\ReverseMarkdown.csproj" />
+    <!-- Built against the published ReverseMarkdown package. Raise this version when the
+         extractor needs a newer core feature; Dependabot proposes core updates, and the corpus
+         tests run on that PR. -->
+    <PackageReference Include="ReverseMarkdown" Version="6.4.1" />
     <PackageReference Include="Polyfill" Version="10.11.2" PrivateAssets="all" />
   </ItemGroup>
   <!-- JSON-LD (schema.org) metadata is read with System.Text.Json's JsonDocument, which is
@@ -33,7 +36,7 @@
     <InternalsVisibleTo Include="ReverseMarkdown.Readability.Test" />
   </ItemGroup>
   <PropertyGroup>
-    <RepositoryUrl>https://github.com/mysticmind/reversemarkdown-net.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/mysticmind/reversemarkdown-readability.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>

@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # A ReverseMarkdown release opens a PR here, and CI runs the corpus ratchet against it.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
