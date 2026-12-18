@@ -28,3 +28,10 @@
 
   --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #3FB8AE 30%, #ADD8D5);
 }
+
+/* Nav bar title: show just "Readability" (next to the logo) on small screens. */
+@media (max-width: 767px) {
+  .title-prefix {
+    display: none;
+  }
+}

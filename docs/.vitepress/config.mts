@@ -36,6 +36,8 @@ export default defineConfig({
   ],
   themeConfig: {
     logo: '/logo.png',
+    // The package name is long for a phone's nav bar: the prefix is hidden on small screens (custom.css).
+    siteTitle: '<span class="title-prefix">ReverseMarkdown.</span>Readability',
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Steering', link: '/guide/steering' },

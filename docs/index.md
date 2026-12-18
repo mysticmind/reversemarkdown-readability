@@ -2,9 +2,9 @@
 layout: home
 
 hero:
-  name: ReverseMarkdown.Readability
-  text: The article, not the page
-  tagline: Reader-mode main-content extraction for .NET. Give it a web page's HTML and get back the article as clean Markdown, with its title, author and date.
+  # <wbr> lets the name break after the dot instead of mid-word on narrow screens.
+  name: ReverseMarkdown.<wbr>Readability
+  tagline: The article, not the page. Reader-mode main-content extraction for .NET that gives you a web page's article as clean Markdown, with its title, author and date.
   image:
     src: /logo.png
     alt: ReverseMarkdown.Readability
