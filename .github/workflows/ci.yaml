@@ -21,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Install .NET SDKs (8/9/10)
         uses: actions/setup-dotnet@v5
         with:
