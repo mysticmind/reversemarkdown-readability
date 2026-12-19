@@ -66,6 +66,16 @@ public class SampleTests
     }
 
     [Fact]
+    public async Task FetchStreamAndExtract_matches_the_string_fetch()
+    {
+        var fromString = await ReadabilitySamples.FetchAndExtract(new HttpClient(new PageHandler()));
+        var fromStream = await ReadabilitySamples.FetchStreamAndExtract(new HttpClient(new PageHandler()));
+
+        Assert.Equal(fromString.Markdown, fromStream.Markdown);
+        Assert.Equal("Five Caching Strategies", fromStream.Title);
+    }
+
+    [Fact]
     public async Task FetchAndExtract_fetches_the_page_and_resolves_links_against_it()
     {
         var handler = new PageHandler();
