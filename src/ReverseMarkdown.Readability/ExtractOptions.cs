@@ -59,6 +59,38 @@ public sealed class ExtractOptions
     public bool RemoveTitleHeading { get; set; } = true;
 
     /// <summary>
+    /// Start <see cref="MainContent.Markdown"/> with a YAML front matter block (between <c>---</c>
+    /// lines) holding the page's metadata, in every Markdown flavor. Default false.
+    /// </summary>
+    /// <remarks>
+    /// When off, the Pandoc and MultiMarkdown flavors still write their own front matter (title,
+    /// author, date and description), and the other flavors write none. When on, this block
+    /// replaces theirs. It is added to the Markdown string only: rendering
+    /// <see cref="MainContent.Document"/> again does not include it.
+    /// </remarks>
+    public bool FrontMatter { get; set; }
+
+    /// <summary>
+    /// The page properties <see cref="FrontMatter"/> writes, in this order. A property the page has
+    /// no value for is left out. Default: title, author, published, description, url.
+    /// </summary>
+    public IList<FrontMatterField> FrontMatterFields { get; set; } = new List<FrontMatterField>
+    {
+        FrontMatterField.Title,
+        FrontMatterField.Author,
+        FrontMatterField.Published,
+        FrontMatterField.Description,
+        FrontMatterField.Url,
+    };
+
+    /// <summary>
+    /// Extra keys <see cref="FrontMatter"/> writes after the page properties, for example
+    /// <c>tags</c> or <c>created</c>. A value can be a string, a number, a boolean, or a sequence
+    /// of strings (written as a YAML list). A <c>null</c> value is left out.
+    /// </summary>
+    public IDictionary<string, object?> FrontMatterExtra { get; } = new Dictionary<string, object?>();
+
+    /// <summary>
     /// Record every removal and the content-selection decision in <see cref="MainContent.Diagnostics"/>.
     /// Default false. Turn it on to see why a page came out wrong.
     /// </summary>

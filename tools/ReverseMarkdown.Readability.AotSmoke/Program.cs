@@ -13,12 +13,16 @@ const string page = """
     </body></html>
     """;
 
-var article = new Converter().ExtractMainContent(page, new ExtractOptions { Diagnostics = true });
+var options = new ExtractOptions { Diagnostics = true, FrontMatter = true };
+options.FrontMatterExtra["tags"] = new[] { "smoke" };
+var article = new Converter().ExtractMainContent(page, options);
 Console.WriteLine(article.Markdown);
 
 if (article.Title != "Smoke test article" || article.Author != "AOT" ||
     !article.Markdown.Contains("second paragraph") || article.Markdown.Contains("Home") ||
-    article.Diagnostics is null)
+    article.Diagnostics is null ||
+    !article.Markdown.StartsWith("---") || !article.Markdown.Contains("title: \"Smoke test article\"") ||
+    !article.Markdown.Contains("  - \"smoke\""))
 {
     Console.Error.WriteLine("AOT smoke FAILED: unexpected extraction output.");
     return 1;
