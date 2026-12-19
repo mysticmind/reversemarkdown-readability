@@ -116,4 +116,14 @@ public sealed class ExtractOptions
     /// <see cref="MainContent.WordCount"/>.
     /// </summary>
     public Action<IElement>? OnBeforeConvert { get; set; }
+
+    /// <summary>
+    /// Rewrites the URL of every image, video and audio file in the content, for example to point
+    /// at a local copy for offline reading. Return the new URL, or <c>null</c> to keep the
+    /// original. Runs after <see cref="OnBeforeConvert"/>, once for each place a URL appears.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="MainContent.Assets"/> still lists the original URLs, the ones to download.
+    /// </remarks>
+    public Func<Asset, string?>? RewriteAssetUrl { get; set; }
 }

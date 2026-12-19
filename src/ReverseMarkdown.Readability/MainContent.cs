@@ -62,6 +62,13 @@ public sealed class MainContent
     /// <summary>The number of words in the main content.</summary>
     public int WordCount { get; internal set; }
 
+    /// <summary>
+    /// The images, videos and audio files the main content refers to, in document order and
+    /// without duplicates. URLs are absolute when the page's URL is known, and are the originals
+    /// even when <see cref="ExtractOptions.RewriteAssetUrl"/> changed them in the output.
+    /// </summary>
+    public IReadOnlyList<Asset> Assets { get; internal set; } = Array.Empty<Asset>();
+
     /// <summary>The raw JSON-LD (schema.org) blocks found in the page.</summary>
     public IReadOnlyList<string> SchemaOrg { get; internal set; } = Array.Empty<string>();
 
