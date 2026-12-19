@@ -25,6 +25,9 @@ internal static class MainContentExtractor
         "role", "poster",
     };
 
+    // Tried after the caller's own adapters when ExtractOptions.BuiltInSiteAdapters is on.
+    private static readonly SiteAdapter[] BuiltInAdapters = [new Adapters.GitHubAdapter()];
+
     private sealed record Settings(bool Hidden, bool Exact, bool Partial, bool LowScore);
 
     // The core preprocessing steps the extractor builds on. Stateless, so shared across threads.
@@ -204,7 +207,10 @@ internal static class MainContentExtractor
     // metadata it knows better than the page's own tags.
     private static Run? Adapt(HtmlParser parser, string html, ExtractOptions options, PageMetadata metadata)
     {
-        if (options.SiteAdapters.Count == 0)
+        var adapters = options.BuiltInSiteAdapters
+            ? options.SiteAdapters.Concat(BuiltInAdapters).ToList()
+            : options.SiteAdapters.ToList();
+        if (adapters.Count == 0)
         {
             return null;
         }
@@ -213,7 +219,7 @@ internal static class MainContentExtractor
         options.OnDocumentParsed?.Invoke(document);
         var context = new SiteAdapterContext(document, metadata.BaseUrl, options);
 
-        foreach (var adapter in options.SiteAdapters)
+        foreach (var adapter in adapters)
         {
             if (adapter?.Extract(context) is not { } result)
             {
