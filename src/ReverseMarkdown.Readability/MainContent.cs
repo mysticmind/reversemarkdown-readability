@@ -79,6 +79,9 @@ public sealed class MainContent
     public IReadOnlyDictionary<string, string> MetaTags { get; internal set; } =
         new Dictionary<string, string>();
 
+    /// <summary>The <see cref="Readability.SiteAdapter.Name"/> of the adapter that supplied the content, or <c>null</c>.</summary>
+    public string? SiteAdapter { get; internal set; }
+
     /// <summary>How the content was chosen.</summary>
     public ExtractionSource Source { get; internal set; }
 
@@ -103,6 +106,9 @@ public enum ExtractionSource
 
     /// <summary>Nothing better was found, so the whole cleaned body was used.</summary>
     Body,
+
+    /// <summary>A <see cref="Readability.SiteAdapter"/> supplied the content; see <see cref="MainContent.SiteAdapter"/>.</summary>
+    SiteAdapter,
 }
 
 /// <summary>Why the extractor chose and cleaned the content the way it did.</summary>

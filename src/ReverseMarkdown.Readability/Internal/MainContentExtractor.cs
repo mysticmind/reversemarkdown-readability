@@ -41,6 +41,7 @@ internal static class MainContentExtractor
         public ExtractionSource Source;
         public int Words;
         public List<Removal>? Removals;
+        public string? Adapter;
     }
 
     public static MainContent Extract(Converter converter, string html, ExtractOptions options) =>
@@ -69,43 +70,19 @@ internal static class MainContentExtractor
         options.OnDocumentParsed?.Invoke(metadataDocument);
         var metadata = MetadataExtractor.Extract(metadataDocument, options.BaseUrl);
 
-        var settings = new Settings(
-            options.RemoveHiddenElements,
-            options.RemoveExactSelectors,
-            options.RemovePartialSelectors,
-            options.RemoveLowScoring);
-
         var attempts = new List<(string Description, int Words)>();
-        var best = Execute(parser, html, options, settings, metadata);
         var bestIndex = 0;
-        attempts.Add(("default", best.Words));
+        var best = string.IsNullOrWhiteSpace(options.ContentSelector)
+            ? Adapt(parser, html, options, metadata)
+            : null;
 
-        void Retry(string description, Settings relaxed, double factor)
+        if (best is not null)
         {
-            var run = Execute(parser, html, options, relaxed, metadata);
-            attempts.Add((description, run.Words));
-            if (run.Words > best.Words * factor)
-            {
-                best = run;
-                bestIndex = attempts.Count - 1;
-            }
+            attempts.Add(($"site adapter {best.Adapter}", best.Words));
         }
-
-        if (best.Words < ShortContentWords && settings.Partial)
+        else
         {
-            Retry("without partial selectors", settings with { Partial = false }, 2);
-        }
-
-        if (best.Words < TinyContentWords && settings.Hidden)
-        {
-            Retry("without hidden-element removal", settings with { Hidden = false }, 2);
-        }
-
-        if (best.Words < TinyContentWords && (settings.Partial || settings.LowScore))
-        {
-            // Index and listing pages are mostly links and short blurbs, which the clutter passes
-            // remove. Keep them when that is all the page has.
-            Retry("without partial and low-score removal", settings with { Partial = false, LowScore = false }, 2);
+            best = Score(parser, html, options, metadata, attempts, out bestIndex);
         }
 
         if (options.HeadingOffset != 0)
@@ -150,6 +127,7 @@ internal static class MainContentExtractor
             Url = metadata.Url,
             Domain = metadata.Domain,
             Assets = assets,
+            SiteAdapter = best.Adapter,
             SchemaOrg = metadata.SchemaOrg,
             MetaTags = metadata.MetaTags,
             Diagnostics = options.Diagnostics
@@ -174,6 +152,115 @@ internal static class MainContentExtractor
         }
 
         return result;
+    }
+
+    // Generic extraction: score the page, then retry with gentler settings when too little survives.
+    private static Run Score(HtmlParser parser, string html, ExtractOptions options, PageMetadata metadata,
+        List<(string Description, int Words)> attempts, out int bestIndex)
+    {
+        var settings = new Settings(
+            options.RemoveHiddenElements,
+            options.RemoveExactSelectors,
+            options.RemovePartialSelectors,
+            options.RemoveLowScoring);
+
+        var best = Execute(parser, html, options, settings, metadata);
+        var index = 0;
+        attempts.Add(("default", best.Words));
+
+        void Retry(string description, Settings relaxed, double factor)
+        {
+            var run = Execute(parser, html, options, relaxed, metadata);
+            attempts.Add((description, run.Words));
+            if (run.Words > best.Words * factor)
+            {
+                best = run;
+                index = attempts.Count - 1;
+            }
+        }
+
+        if (best.Words < ShortContentWords && settings.Partial)
+        {
+            Retry("without partial selectors", settings with { Partial = false }, 2);
+        }
+
+        if (best.Words < TinyContentWords && settings.Hidden)
+        {
+            Retry("without hidden-element removal", settings with { Hidden = false }, 2);
+        }
+
+        if (best.Words < TinyContentWords && (settings.Partial || settings.LowScore))
+        {
+            // Index and listing pages are mostly links and short blurbs, which the clutter passes
+            // remove. Keep them when that is all the page has.
+            Retry("without partial and low-score removal", settings with { Partial = false, LowScore = false }, 2);
+        }
+
+        bestIndex = index;
+        return best;
+    }
+
+    // The first registered site adapter that handles the page supplies the content, and any
+    // metadata it knows better than the page's own tags.
+    private static Run? Adapt(HtmlParser parser, string html, ExtractOptions options, PageMetadata metadata)
+    {
+        if (options.SiteAdapters.Count == 0)
+        {
+            return null;
+        }
+
+        var document = parser.ParseDocument(html);
+        options.OnDocumentParsed?.Invoke(document);
+        var context = new SiteAdapterContext(document, metadata.BaseUrl, options);
+
+        foreach (var adapter in options.SiteAdapters)
+        {
+            if (adapter?.Extract(context) is not { } result)
+            {
+                continue;
+            }
+
+            var content = result.Content;
+            Standardize.Apply(content);
+            foreach (var element in content.QuerySelectorAll(Patterns.AlwaysRemove).ToList())
+            {
+                element.Remove();
+            }
+
+            RemoveComments(content);
+            Normalize(content, options, metadata.BaseUrl);
+            Override(ref metadata.Title, result.Title);
+            Override(ref metadata.Author, result.Author);
+            Override(ref metadata.Description, result.Description);
+            Override(ref metadata.SiteName, result.SiteName);
+            Override(ref metadata.Image, result.Image);
+            if (Override(ref metadata.Published, result.Published))
+            {
+                metadata.PublishedDate = MetadataExtractor.ParseDate(metadata.Published);
+            }
+
+            return new Run
+            {
+                Content = content,
+                Source = ExtractionSource.SiteAdapter,
+                Adapter = adapter.Name,
+                Words = DomUtil.CountWords(DomUtil.Text(content)),
+                Removals = options.Diagnostics ? new List<Removal>() : null,
+            };
+        }
+
+        return null;
+    }
+
+    private static bool Override(ref string? field, string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        field = value!.Trim();
+        return true;
     }
 
     // Flavors that write front matter (MultiMarkdown, Pandoc) pick these up; the others ignore them.

@@ -31,6 +31,30 @@ The page is parsed more than once (for the metadata, and for each extraction pas
 `OnDocumentParsed` runs on every parse, so keep it free of side effects outside the document.
 `OnBeforeConvert` runs once.
 
+## Site adapters
+
+Some pages are not articles: issue threads, Q&A pages, forums, documentation platforms. Generic
+scoring can treat their short posts as clutter. A site adapter knows one site's markup and hands
+back the content directly:
+
+snippet: sample_readability_site_adapter_class
+
+Register adapters in `SiteAdapters`. They are tried in order before content scoring, and the first
+that returns a result supplies the content:
+
+snippet: sample_readability_site_adapter
+
+Return `null` for pages the adapter does not handle, usually after checking `context.Url`. The
+content can be an element of the page, or one you build with `context.Document.CreateElement`.
+`SiteContent` can also replace the title, author, date, description, site name and image when the
+adapter knows them better than the page's tags.
+
+Adapter content skips the generic removal passes. Scripts and styles are still removed, links and
+images are still made absolute, and `HeadingOffset`, `OnBeforeConvert`, `RewriteAssetUrl` and
+front matter still apply. `Source` is `SiteAdapter` and `SiteAdapter` names the adapter.
+`ContentSelector`, when set, takes precedence and adapters are not tried. Adapters can be called
+from several threads at once, so keep them stateless.
+
 ## Diagnostics
 
 Turn on `Diagnostics` to see which element was chosen as the content and every element removed,
