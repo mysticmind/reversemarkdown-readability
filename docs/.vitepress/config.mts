@@ -68,6 +68,7 @@ export default defineConfig({
         items: [
           { text: 'Coming from Readability or Defuddle', link: '/guide/comparison' },
           { text: 'Quality and Limitations', link: '/guide/quality' },
+          { text: 'Versioning', link: '/guide/versioning' },
         ],
       },
       {
