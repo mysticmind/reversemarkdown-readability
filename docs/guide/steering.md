@@ -14,6 +14,9 @@ Each removal pass can also be switched off on its own: `RemoveHiddenElements`,
 `RemoveExactSelectors`, `RemovePartialSelectors` and `RemoveLowScoring`, as well as
 `RemoveTitleHeading` and `RemoveImages`.
 
+`HeadingOffset` moves every heading down (positive) or up (negative) by that many levels, within
+H1 to H6. With 1, the content's H1 becomes H2, which leaves H1 free for a note's own title.
+
 ## Hooks
 
 For changes no selector can express, two callbacks hand you the AngleSharp DOM.

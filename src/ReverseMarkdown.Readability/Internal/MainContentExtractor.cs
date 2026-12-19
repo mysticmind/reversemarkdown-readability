@@ -108,6 +108,11 @@ internal static class MainContentExtractor
             Retry("without partial and low-score removal", settings with { Partial = false, LowScore = false }, 2);
         }
 
+        if (options.HeadingOffset != 0)
+        {
+            ShiftHeadings(best.Content, options.HeadingOffset);
+        }
+
         if (options.OnBeforeConvert is { } beforeConvert)
         {
             beforeConvert(best.Content);
@@ -910,6 +915,33 @@ internal static class MainContentExtractor
         RemoveEmptyBlocks(content);
         FlattenWrapperDivs(content);
         StripAttributes(content);
+    }
+
+    // AngleSharp cannot rename an element, so each heading is replaced by one at the new level.
+    private static void ShiftHeadings(IElement content, int offset)
+    {
+        foreach (var heading in content.QuerySelectorAll("h1, h2, h3, h4, h5, h6").ToList())
+        {
+            var level = Math.Min(6, Math.Max(1, heading.LocalName[1] - '0' + offset));
+            var name = "h" + level;
+            if (name == heading.LocalName)
+            {
+                continue;
+            }
+
+            var shifted = heading.Owner!.CreateElement(name);
+            foreach (var attribute in heading.Attributes.ToList())
+            {
+                shifted.SetAttribute(attribute.Name, attribute.Value);
+            }
+
+            while (heading.FirstChild is { } child)
+            {
+                shifted.AppendChild(child);
+            }
+
+            heading.Replace(shifted);
+        }
     }
 
     // Lazy-loading pages keep the real image in a data attribute and a placeholder in src.
