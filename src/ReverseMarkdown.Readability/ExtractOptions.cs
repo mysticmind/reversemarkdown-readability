@@ -92,6 +92,21 @@ public sealed class ExtractOptions
     public IDictionary<string, object?> FrontMatterExtra { get; } = new Dictionary<string, object?>();
 
     /// <summary>
+    /// Moves every heading in the content this many levels down (positive) or up (negative),
+    /// staying within H1 to H6. For example 1 turns H1 into H2 and H2 into H3, so a clipped note
+    /// can keep H1 for its own title. Default 0. Must be between -5 and 5.
+    /// </summary>
+    public int HeadingOffset
+    {
+        get => _headingOffset;
+        set => _headingOffset = value is >= -5 and <= 5
+            ? value
+            : throw new ArgumentOutOfRangeException(nameof(value), value, "HeadingOffset must be between -5 and 5.");
+    }
+
+    private int _headingOffset;
+
+    /// <summary>
     /// Record every removal and the content-selection decision in <see cref="MainContent.Diagnostics"/>.
     /// Default false. Turn it on to see why a page came out wrong.
     /// </summary>
