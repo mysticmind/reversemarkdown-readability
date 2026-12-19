@@ -199,4 +199,19 @@ public static class ReadabilitySamples
         #endregion
         return article;
     }
+
+    public static async Task<MainContent> FetchStreamAndExtract(HttpClient http)
+    {
+        #region sample_readability_fetch_stream
+        var url = "https://blog.example.com/posts/caching";
+        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+        using var stream = await response.Content.ReadAsStreamAsync();
+
+        var article = await new Converter().ExtractMainContentAsync(stream, new ExtractOptions
+        {
+            BaseUrl = new Uri(url),
+        });
+        #endregion
+        return article;
+    }
 }

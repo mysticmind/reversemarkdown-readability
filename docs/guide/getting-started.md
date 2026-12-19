@@ -44,6 +44,12 @@ With `HttpClient`, pass the page's URL as `BaseUrl` so its relative links and im
 
 snippet: sample_readability_fetch
 
+To skip reading the page into a string first, pass the response stream instead. The encoding comes
+from a byte order mark or the page's `<meta charset>`, otherwise UTF-8; when a server names the
+encoding only in its `Content-Type` header, use the string overload above.
+
+snippet: sample_readability_fetch_stream
+
 For going through a proxy, identifying your client, and pages that render with JavaScript, see
 [Converting a web page](https://mysticmind.github.io/reversemarkdown-net/guide/getting-started#converting-a-web-page), which applies here too.
 

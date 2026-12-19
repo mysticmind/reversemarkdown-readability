@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using ReverseMarkdown.Preprocessing;
@@ -40,10 +43,29 @@ internal static class MainContentExtractor
         public List<Removal>? Removals;
     }
 
-    public static MainContent Extract(Converter converter, string html, ExtractOptions options)
+    public static MainContent Extract(Converter converter, string html, ExtractOptions options) =>
+        Extract(converter, html, null, options);
+
+    // A stream is parsed once to decode it (byte order mark or meta charset); the decoded text is
+    // then reused for every pass and the parsed document for the metadata.
+    public static MainContent Extract(Converter converter, Stream html, ExtractOptions options)
+    {
+        var document = new HtmlParser().ParseDocument(html);
+        return Extract(converter, document.Source.Text, document, options);
+    }
+
+    public static async Task<MainContent> ExtractAsync(
+        Converter converter, Stream html, ExtractOptions options, CancellationToken cancellationToken)
+    {
+        var document = await new HtmlParser().ParseDocumentAsync(html, cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Extract(converter, document.Source.Text, document, options);
+    }
+
+    private static MainContent Extract(Converter converter, string html, IDocument? parsed, ExtractOptions options)
     {
         var parser = new HtmlParser();
-        var metadata = MetadataExtractor.Extract(parser.ParseDocument(html), options.BaseUrl);
+        var metadata = MetadataExtractor.Extract(parsed ?? parser.ParseDocument(html), options.BaseUrl);
 
         var settings = new Settings(
             options.RemoveHiddenElements,
