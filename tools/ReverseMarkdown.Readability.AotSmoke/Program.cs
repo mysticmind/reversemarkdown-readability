@@ -28,5 +28,37 @@ if (article.Title != "Smoke test article" || article.Author != "AOT" ||
     return 1;
 }
 
+// The extension points: a stream, both hooks, the asset rewrite and a site adapter.
+var extended = new ExtractOptions
+{
+    BaseUrl = new Uri("https://smoke.example.com/post"),
+    HeadingOffset = 1,
+    OnDocumentParsed = document => document.QuerySelector("nav")?.Remove(),
+    OnBeforeConvert = content => content.AppendChild(content.Owner!.CreateElement("hr")),
+    RewriteAssetUrl = asset => "local/" + asset.Kind,
+};
+extended.SiteAdapters.Add(new SmokeAdapter());
+
+using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(
+    page.Replace("<article>", "<article><h1>Heading</h1><img src=\"/a.png\" alt=\"A\">")));
+var adapted = await new Converter().ExtractMainContentAsync(stream, extended);
+Console.WriteLine(adapted.Markdown);
+
+if (adapted.SiteAdapter != "smoke" || adapted.Source != ExtractionSource.SiteAdapter ||
+    !adapted.Markdown.Contains("## Heading") || !adapted.Markdown.Contains("![A](local/Image)") ||
+    adapted.Assets.Count != 1 || adapted.Assets[0].Url != "https://smoke.example.com/a.png")
+{
+    Console.Error.WriteLine("AOT smoke FAILED: unexpected output from the extension points.");
+    return 1;
+}
+
 Console.WriteLine("AOT smoke OK");
 return 0;
+
+sealed class SmokeAdapter : SiteAdapter
+{
+    public override string Name => "smoke";
+
+    public override SiteContent? Extract(SiteAdapterContext context) =>
+        context.Document.QuerySelector("article") is { } article ? new SiteContent(article) : null;
+}
