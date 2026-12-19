@@ -65,7 +65,9 @@ internal static class MainContentExtractor
     private static MainContent Extract(Converter converter, string html, IDocument? parsed, ExtractOptions options)
     {
         var parser = new HtmlParser();
-        var metadata = MetadataExtractor.Extract(parsed ?? parser.ParseDocument(html), options.BaseUrl);
+        var metadataDocument = parsed ?? parser.ParseDocument(html);
+        options.OnDocumentParsed?.Invoke(metadataDocument);
+        var metadata = MetadataExtractor.Extract(metadataDocument, options.BaseUrl);
 
         var settings = new Settings(
             options.RemoveHiddenElements,
@@ -104,6 +106,12 @@ internal static class MainContentExtractor
             // Index and listing pages are mostly links and short blurbs, which the clutter passes
             // remove. Keep them when that is all the page has.
             Retry("without partial and low-score removal", settings with { Partial = false, LowScore = false }, 2);
+        }
+
+        if (options.OnBeforeConvert is { } beforeConvert)
+        {
+            beforeConvert(best.Content);
+            best.Words = DomUtil.CountWords(DomUtil.Text(best.Content));
         }
 
         var contentHtml = best.Content.InnerHtml.Trim();
@@ -180,6 +188,7 @@ internal static class MainContentExtractor
     private static Run Execute(HtmlParser parser, string html, ExtractOptions options, Settings settings, PageMetadata metadata)
     {
         var document = parser.ParseDocument(html);
+        options.OnDocumentParsed?.Invoke(document);
         var body = document.Body ?? document.DocumentElement!;
         var run = new Run { Removals = options.Diagnostics ? new List<Removal>() : null };
         var keep = options.KeepSelectors
