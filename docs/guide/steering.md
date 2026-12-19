@@ -35,12 +35,18 @@ The page is parsed more than once (for the metadata, and for each extraction pas
 
 Some pages are not articles: issue threads, Q&A pages, forums, documentation platforms. Generic
 scoring can treat their short posts as clutter. A site adapter knows one site's markup and hands
-back the content directly:
+back the content directly.
+
+One is built in: GitHub issues and pull requests come out as the description, then a "Comments"
+section with each comment quoted under its author and date. The page's author and date are those
+of the opening post. Set `BuiltInSiteAdapters` to `false` to turn built-in adapters off.
+
+To write your own:
 
 snippet: sample_readability_site_adapter_class
 
-Register adapters in `SiteAdapters`. They are tried in order before content scoring, and the first
-that returns a result supplies the content:
+Register adapters in `SiteAdapters`. They are tried in order before content scoring, then the
+built-in ones, and the first that returns a result supplies the content:
 
 snippet: sample_readability_site_adapter
 

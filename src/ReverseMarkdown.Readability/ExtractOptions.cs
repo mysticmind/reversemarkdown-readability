@@ -29,6 +29,12 @@ public sealed class ExtractOptions
     /// </summary>
     public IList<SiteAdapter> SiteAdapters { get; } = new List<SiteAdapter>();
 
+    /// <summary>
+    /// Try the built-in site adapters after <see cref="SiteAdapters"/>: GitHub issues and pull
+    /// requests. Default true.
+    /// </summary>
+    public bool BuiltInSiteAdapters { get; set; } = true;
+
     /// <summary>Extra CSS selectors to remove from the content, on top of the built-in ones.</summary>
     public IList<string> RemoveSelectors { get; } = new List<string>();
 
