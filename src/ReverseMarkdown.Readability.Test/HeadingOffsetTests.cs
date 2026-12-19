@@ -2,7 +2,7 @@ namespace ReverseMarkdown.Readability.Test;
 
 public class HeadingOffsetTests
 {
-    private static readonly Converter Converter = new(new Config { Flavor = Config.MarkdownFlavor.GitHub });
+    private static readonly Converter Converter = new(new Config { Flavor = Config.MarkdownFlavor.GitHub, Formatting = { OutputLineEnding = "\n" } });
 
     private const string Page = """
         <html><head><title>Guide</title></head><body><article>
