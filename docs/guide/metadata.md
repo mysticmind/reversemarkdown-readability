@@ -15,6 +15,7 @@ snippet: sample_readability_metadata
 | `Published`, `PublishedDate` | The date as written, and parsed |
 | `Language`, `Image`, `Favicon`, `Url`, `Domain` | Page language, lead image, icon, canonical URL and host |
 | `WordCount` | Words in the main content |
+| `Assets` | The images, videos and audio files in the main content (see [Media](#media)) |
 | `SchemaOrg`, `MetaTags` | The raw JSON-LD blocks and meta tags, for anything else you need |
 | `Source`, `Diagnostics` | How the content was chosen, and why (see [Diagnostics](/guide/steering#diagnostics)) |
 
@@ -42,3 +43,14 @@ The default fields are title, author, published, description and url. A field th
 for is left out. Strings are always double-quoted, so a title with a colon or quotes stays valid
 YAML. With `FrontMatter` on, Pandoc and MultiMarkdown write this block instead of their own. It is
 added to `Markdown` only; rendering `Document` again does not include it.
+
+## Media
+
+`Assets` lists the images, videos and audio files the main content refers to, in document order
+and without duplicates, with absolute URLs when the page's URL is known. To save a page for offline
+reading, download them and set `RewriteAssetUrl` to point the output at your copies:
+
+snippet: sample_readability_assets
+
+`RewriteAssetUrl` is called for each place a URL appears. Return `null` to keep a URL. `Assets`
+always lists the original URLs, and inline `data:` images are not listed.

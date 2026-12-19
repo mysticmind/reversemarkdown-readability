@@ -49,6 +49,15 @@ public class SampleTests
         Body + "\n\n## CACHE-ASIDE\n\n", Norm(ReadabilitySamples.Hooks()));
 
     [Fact]
+    public void Assets_sample()
+    {
+        var output = Norm(ReadabilitySamples.Assets());
+
+        Assert.StartsWith("Image: https://blog.example.com/img/cache-aside.png\n", output);
+        Assert.Contains("![Cache-aside flow](attachments/cache-aside.png)", output);
+    }
+
+    [Fact]
     public void YamlFrontMatter_sample() => Assert.StartsWith(
         "---\ntitle: \"Five Caching Strategies\"\nauthor: \"Priya Raman\"\npublished: \"2026-03-14T09:30:00Z\"\n" +
         "url: \"https://blog.example.com/caching\"\ntags:\n  - \"clippings\"\n---\n\n" + Body,

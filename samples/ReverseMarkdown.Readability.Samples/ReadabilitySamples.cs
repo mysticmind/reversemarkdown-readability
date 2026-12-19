@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -179,6 +180,34 @@ public static class ReadabilitySamples
         // ...
         #endregion
         return markdown;
+    }
+
+    public static string Assets()
+    {
+        var html = Page.Replace("<h2>Cache-aside</h2>", "<img src=\"/img/cache-aside.png\" alt=\"Cache-aside flow\"><h2>Cache-aside</h2>");
+
+        #region sample_readability_assets
+        var options = new ExtractOptions
+        {
+            BaseUrl = new Uri("https://blog.example.com/posts/caching"),
+            // Point images at local copies; return null to keep a URL as it is.
+            RewriteAssetUrl = asset => asset.Kind == AssetKind.Image
+                ? "attachments/" + Path.GetFileName(new Uri(asset.Url).AbsolutePath)
+                : null,
+        };
+
+        var article = new Converter().ExtractMainContent(html, options);
+
+        foreach (var asset in article.Assets)
+        {
+            Console.WriteLine($"{asset.Kind}: {asset.Url}"); // the originals, to download
+        }
+        // Image: https://blog.example.com/img/cache-aside.png
+
+        // The Markdown uses the rewritten URL:
+        // ![Cache-aside flow](attachments/cache-aside.png)
+        #endregion
+        return string.Join("\n", article.Assets.Select(a => $"{a.Kind}: {a.Url}")) + "\n" + article.Markdown;
     }
 
     public static string YamlFrontMatter()

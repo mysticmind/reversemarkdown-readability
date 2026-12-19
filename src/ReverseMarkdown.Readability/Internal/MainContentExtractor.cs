@@ -22,7 +22,7 @@ internal static class MainContentExtractor
     {
         "href", "src", "srcset", "alt", "title", "colspan", "rowspan", "headers", "scope", "lang",
         "dir", "datetime", "id", "start", "type", "cite", "open", "data-lang", "width", "height",
-        "role",
+        "role", "poster",
     };
 
     private sealed record Settings(bool Hidden, bool Exact, bool Partial, bool LowScore);
@@ -114,6 +114,8 @@ internal static class MainContentExtractor
             best.Words = DomUtil.CountWords(DomUtil.Text(best.Content));
         }
 
+        var assets = Assets.Collect(best.Content, options.RewriteAssetUrl);
+
         var contentHtml = best.Content.InnerHtml.Trim();
         // Extraction is for reading, so links and emphasis are always written as Markdown, even in
         // the CommonMark-based flavors that keep inline tags as raw HTML by default.
@@ -142,6 +144,7 @@ internal static class MainContentExtractor
             Favicon = metadata.Favicon,
             Url = metadata.Url,
             Domain = metadata.Domain,
+            Assets = assets,
             SchemaOrg = metadata.SchemaOrg,
             MetaTags = metadata.MetaTags,
             Diagnostics = options.Diagnostics
@@ -877,13 +880,13 @@ internal static class MainContentExtractor
             }
         }
 
-        foreach (var image in content.QuerySelectorAll("img[src]"))
+        foreach (var (element, attribute) in Assets.Sources(content))
         {
-            var src = image.GetAttribute("src")!;
+            var src = element.GetAttribute(attribute)!;
             if (!src.StartsWith("data:", StringComparison.OrdinalIgnoreCase) &&
                 MetadataExtractor.AbsoluteUri(src, baseUrl) is { } absolute)
             {
-                image.SetAttribute("src", absolute.AbsoluteUri);
+                element.SetAttribute(attribute, absolute.AbsoluteUri);
             }
         }
 
