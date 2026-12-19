@@ -63,82 +63,13 @@ public class DefuddleCorpusTests
 
     private static Score Run(string name)
     {
-        var html = File.ReadAllText(Path.Combine(CorpusDirectory, "fixtures", name + ".html"));
-        var (meta, expectedMarkdown) = SplitExpected(File.ReadAllText(Path.Combine(CorpusDirectory, "expected", name + ".md")));
+        var fixture = CorpusScoring.Read(CorpusDirectory, name);
+        var result = new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub })
+            .ExtractMainContent(fixture.Html, new ExtractOptions { BaseUrl = fixture.Url });
 
-        var options = new ExtractOptions();
-        var url = Regex.Match(html, "^\\s*<!--\\s*\\{\\s*\"url\"\\s*:\\s*\"([^\"]+)\"");
-        if (url.Success && Uri.TryCreate(url.Groups[1].Value, UriKind.Absolute, out var baseUrl))
-        {
-            options.BaseUrl = baseUrl;
-        }
-
-        var result = new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub }).ExtractMainContent(html, options);
-
-        var ours = Words(result.Markdown);
-        var theirs = Words(expectedMarkdown);
-        var overlap = ours.Sum(kv => theirs.TryGetValue(kv.Key, out var c) ? Math.Min(c, kv.Value) : 0);
-        int oursTotal = ours.Values.Sum(), theirsTotal = theirs.Values.Sum();
-        var precision = oursTotal == 0 ? (theirsTotal == 0 ? 1 : 0) : (double)overlap / oursTotal;
-        var recall = theirsTotal == 0 ? 1 : (double)overlap / theirsTotal;
-        var f1 = precision + recall == 0 ? 0 : 2 * precision * recall / (precision + recall);
-
-        var metadata = new Dictionary<string, bool>();
-        void Compare(string field, string? value, Func<string, string> normalize)
-        {
-            if (meta.TryGetValue(field, out var expected) && !string.IsNullOrWhiteSpace(expected))
-            {
-                metadata[field] = normalize(expected) == normalize(value ?? "");
-            }
-        }
-
-        Compare("title", result.Title, Normalize);
-        Compare("author", result.Author, Normalize);
-        Compare("published", result.Published, DateOnly);
-        return new Score(Math.Round(precision, 3), Math.Round(recall, 3), Math.Floor(f1 * 1000) / 1000, metadata);
+        var (precision, recall, f1) = CorpusScoring.Content(result.Markdown, fixture.ExpectedMarkdown);
+        return new Score(precision, recall, f1, CorpusScoring.Metadata(fixture, result.Title, result.Author, result.Published));
     }
-
-    private static (Dictionary<string, string> Meta, string Markdown) SplitExpected(string text)
-    {
-        var meta = new Dictionary<string, string>();
-        var match = Regex.Match(text, "^```json\\s*\\n(.*?)\\n```\\s*\\n?", RegexOptions.Singleline);
-        if (!match.Success)
-        {
-            return (meta, text);
-        }
-
-        using var document = JsonDocument.Parse(match.Groups[1].Value);
-        foreach (var property in document.RootElement.EnumerateObject())
-        {
-            if (property.Value.ValueKind == JsonValueKind.String)
-            {
-                meta[property.Name] = property.Value.GetString()!;
-            }
-        }
-
-        return (meta, text[match.Length..]);
-    }
-
-    // The words of the visible text: link and image targets, HTML tags, bare URLs and Markdown
-    // punctuation are dropped, so formatting differences between converters do not count.
-    private static Dictionary<string, int> Words(string markdown)
-    {
-        markdown = Regex.Replace(markdown, @"\]\([^)]*\)", "] ");
-        markdown = Regex.Replace(markdown, @"<[^>]+>", " ");
-        markdown = Regex.Replace(markdown, @"https?://\S+", " ");
-        var counts = new Dictionary<string, int>();
-        foreach (Match word in Regex.Matches(markdown.ToLowerInvariant(), @"[\p{L}\p{N}]+"))
-        {
-            counts[word.Value] = counts.TryGetValue(word.Value, out var c) ? c + 1 : 1;
-        }
-
-        return counts;
-    }
-
-    private static string Normalize(string value) => Regex.Replace(value.Trim().ToLowerInvariant(), @"\s+", " ");
-
-    private static string DateOnly(string value) =>
-        DateTimeOffset.TryParse(value, out var date) ? date.ToString("yyyy-MM-dd") : Normalize(value);
 
     private static void WriteBaseline()
     {
