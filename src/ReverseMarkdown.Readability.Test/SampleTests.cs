@@ -45,6 +45,10 @@ public class SampleTests
         Norm(ReadabilitySamples.FrontMatter()));
 
     [Fact]
+    public void Hooks_sample() => Assert.StartsWith(
+        Body + "\n\n## CACHE-ASIDE\n\n", Norm(ReadabilitySamples.Hooks()));
+
+    [Fact]
     public void YamlFrontMatter_sample() => Assert.StartsWith(
         "---\ntitle: \"Five Caching Strategies\"\nauthor: \"Priya Raman\"\npublished: \"2026-03-14T09:30:00Z\"\n" +
         "url: \"https://blog.example.com/caching\"\ntags:\n  - \"clippings\"\n---\n\n" + Body,

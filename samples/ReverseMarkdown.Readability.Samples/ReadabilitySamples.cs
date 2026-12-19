@@ -153,6 +153,34 @@ public static class ReadabilitySamples
         return markdown;
     }
 
+    public static string Hooks()
+    {
+        var html = Page;
+
+        #region sample_readability_hooks
+        var options = new ExtractOptions
+        {
+            // Before cleanup: fix the page itself.
+            OnDocumentParsed = document => document.QuerySelector(".share-bar")?.Remove(),
+            // After cleanup, before Markdown: reshape the content that was chosen.
+            OnBeforeConvert = content =>
+            {
+                foreach (var heading in content.QuerySelectorAll("h2"))
+                {
+                    heading.TextContent = heading.TextContent.ToUpperInvariant();
+                }
+            },
+        };
+
+        var markdown = new Converter().ExtractMainContent(html, options).Markdown;
+        // Caching is the cheapest performance win most applications never fully use. ...
+        //
+        // ## CACHE-ASIDE
+        // ...
+        #endregion
+        return markdown;
+    }
+
     public static string YamlFrontMatter()
     {
         var html = Page;

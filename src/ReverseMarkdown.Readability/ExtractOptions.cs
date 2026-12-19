@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AngleSharp.Dom;
 
 namespace ReverseMarkdown.Readability;
 
@@ -95,4 +96,24 @@ public sealed class ExtractOptions
     /// Default false. Turn it on to see why a page came out wrong.
     /// </summary>
     public bool Diagnostics { get; set; }
+
+    /// <summary>
+    /// Called with the parsed page before any cleanup, to fix up markup the heuristics get wrong:
+    /// unwrap a custom element, drop a known banner, correct a meta tag. Changes here are seen by
+    /// the metadata and by content selection.
+    /// </summary>
+    /// <remarks>
+    /// The page is parsed more than once (once for the metadata, and again for each extraction
+    /// pass, which can be retried with gentler settings), and this runs on every parse. Keep it
+    /// free of side effects outside the document.
+    /// </remarks>
+    public Action<IDocument>? OnDocumentParsed { get; set; }
+
+    /// <summary>
+    /// Called once with the chosen, cleaned content element, just before it is converted to
+    /// Markdown. Changes here show up in <see cref="MainContent.Markdown"/>,
+    /// <see cref="MainContent.Html"/>, <see cref="MainContent.Text"/> and
+    /// <see cref="MainContent.WordCount"/>.
+    /// </summary>
+    public Action<IElement>? OnBeforeConvert { get; set; }
 }
