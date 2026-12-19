@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Description>Reader-mode main-content extraction for .NET: get the article from any web page as clean Markdown, with title, author and date. Inspired by Firefox Reader View (Readability) and Defuddle; written from scratch on AngleSharp and ReverseMarkdown.</Description>
-    <VersionPrefix>0.1.1</VersionPrefix>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <!-- Previews: raise the suffix (preview.2, ...). Remove it for the 1.0.0 release. -->
+    <VersionSuffix>preview.1</VersionSuffix>
     <Authors>Babu Annamalai</Authors>
     <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <LangVersion>preview</LangVersion>
