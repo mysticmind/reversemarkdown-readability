@@ -210,6 +210,28 @@ public static class ReadabilitySamples
         return string.Join("\n", article.Assets.Select(a => $"{a.Kind}: {a.Url}")) + "\n" + article.Markdown;
     }
 
+    public static string SiteAdapters()
+    {
+        var html = """
+            <html><head><title>Docs</title></head><body>
+            <nav><a href="/">Home</a></nav>
+            <div class="doc-page"><div class="doc-body"><h1>Install</h1><p>Run the installer.</p></div>
+            <div class="doc-meta">Edited by Priya Raman</div></div>
+            </body></html>
+            """;
+
+        #region sample_readability_site_adapter
+        var options = new ExtractOptions { BaseUrl = new Uri("https://docs.example.com/install") };
+        options.SiteAdapters.Add(new ExampleDocsAdapter());
+
+        var article = new Converter().ExtractMainContent(html, options);
+        // article.SiteAdapter == "example-docs"
+        // article.Author == "Priya Raman"
+        // article.Markdown == "# Install\n\nRun the installer."
+        #endregion
+        return $"{article.SiteAdapter} | {article.Author}\n{article.Markdown}";
+    }
+
     public static string YamlFrontMatter()
     {
         var html = Page;
@@ -272,3 +294,23 @@ public static class ReadabilitySamples
         return article;
     }
 }
+
+#region sample_readability_site_adapter_class
+// Handles pages on docs.example.com; returns null for every other page.
+public sealed class ExampleDocsAdapter : SiteAdapter
+{
+    public override string Name => "example-docs";
+
+    public override SiteContent? Extract(SiteAdapterContext context)
+    {
+        if (context.Url?.Host != "docs.example.com" ||
+            context.Document.QuerySelector(".doc-body") is not { } body)
+        {
+            return null;
+        }
+
+        var editor = context.Document.QuerySelector(".doc-meta")?.TextContent.Replace("Edited by", "").Trim();
+        return new SiteContent(body) { Author = editor };
+    }
+}
+#endregion

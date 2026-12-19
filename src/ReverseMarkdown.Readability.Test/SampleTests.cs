@@ -58,6 +58,10 @@ public class SampleTests
     }
 
     [Fact]
+    public void SiteAdapters_sample() => Assert.Equal(
+        "example-docs | Priya Raman\n# Install\n\nRun the installer.", Norm(ReadabilitySamples.SiteAdapters()));
+
+    [Fact]
     public void YamlFrontMatter_sample() => Assert.StartsWith(
         "---\ntitle: \"Five Caching Strategies\"\nauthor: \"Priya Raman\"\npublished: \"2026-03-14T09:30:00Z\"\n" +
         "url: \"https://blog.example.com/caching\"\ntags:\n  - \"clippings\"\n---\n\n" + Body,

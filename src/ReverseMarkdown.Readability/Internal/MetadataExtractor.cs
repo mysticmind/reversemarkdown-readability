@@ -603,7 +603,7 @@ internal static class MetadataExtractor
         return title;
     }
 
-    private static DateTimeOffset? ParseDate(string? value)
+    internal static DateTimeOffset? ParseDate(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
