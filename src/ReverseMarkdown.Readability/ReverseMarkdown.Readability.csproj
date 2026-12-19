@@ -29,6 +29,22 @@
     <PackageReference Include="ReverseMarkdown" Version="6.4.1" />
     <PackageReference Include="Polyfill" Version="10.11.2" PrivateAssets="all" />
   </ItemGroup>
+  <!-- The public API is listed in PublicAPI.Shipped.txt (released) and PublicAPI.Unshipped.txt
+       (added since). A change to the API fails the build until those files are updated, so every
+       API change shows up in review. On a release, move the Unshipped entries to Shipped. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- RS0026 flags overloads that each have optional parameters. ExtractMainContent has a
+         string and a Stream overload, which differ in their first parameter, so no call is
+         ambiguous. -->
+    <NoWarn>$(NoWarn);RS0026</NoWarn>
+    <!-- An API change missing from the PublicAPI files (RS0016 added, RS0017 removed) fails the build. -->
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017</WarningsAsErrors>
+  </PropertyGroup>
   <!-- JSON-LD (schema.org) metadata is read with System.Text.Json's JsonDocument, which is
        reflection-free and AOT-safe. It is in the box from net8.0 on. -->
   <ItemGroup Condition="$(TargetFramework.StartsWith('netstandard'))">

@@ -1,0 +1,68 @@
+#nullable enable
+ReverseMarkdown.Readability.ExtractOptions
+ReverseMarkdown.Readability.ExtractOptions.BaseUrl.get -> System.Uri?
+ReverseMarkdown.Readability.ExtractOptions.BaseUrl.set -> void
+ReverseMarkdown.Readability.ExtractOptions.ContentSelector.get -> string?
+ReverseMarkdown.Readability.ExtractOptions.ContentSelector.set -> void
+ReverseMarkdown.Readability.ExtractOptions.Diagnostics.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.Diagnostics.set -> void
+ReverseMarkdown.Readability.ExtractOptions.ExtractOptions() -> void
+ReverseMarkdown.Readability.ExtractOptions.KeepSelectors.get -> System.Collections.Generic.IList<string!>!
+ReverseMarkdown.Readability.ExtractOptions.RemoveExactSelectors.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.RemoveExactSelectors.set -> void
+ReverseMarkdown.Readability.ExtractOptions.RemoveHiddenElements.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.RemoveHiddenElements.set -> void
+ReverseMarkdown.Readability.ExtractOptions.RemoveImages.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.RemoveImages.set -> void
+ReverseMarkdown.Readability.ExtractOptions.RemoveLowScoring.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.RemoveLowScoring.set -> void
+ReverseMarkdown.Readability.ExtractOptions.RemovePartialSelectors.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.RemovePartialSelectors.set -> void
+ReverseMarkdown.Readability.ExtractOptions.RemoveSelectors.get -> System.Collections.Generic.IList<string!>!
+ReverseMarkdown.Readability.ExtractOptions.RemoveTitleHeading.get -> bool
+ReverseMarkdown.Readability.ExtractOptions.RemoveTitleHeading.set -> void
+ReverseMarkdown.Readability.ExtractionAttempt
+ReverseMarkdown.Readability.ExtractionAttempt.Accepted.get -> bool
+ReverseMarkdown.Readability.ExtractionAttempt.Description.get -> string!
+ReverseMarkdown.Readability.ExtractionAttempt.WordCount.get -> int
+ReverseMarkdown.Readability.ExtractionDiagnostics
+ReverseMarkdown.Readability.ExtractionDiagnostics.Attempts.get -> System.Collections.Generic.IReadOnlyList<ReverseMarkdown.Readability.ExtractionAttempt!>!
+ReverseMarkdown.Readability.ExtractionDiagnostics.ContentElement.get -> string!
+ReverseMarkdown.Readability.ExtractionDiagnostics.ExtractionDiagnostics() -> void
+ReverseMarkdown.Readability.ExtractionDiagnostics.Removals.get -> System.Collections.Generic.IReadOnlyList<ReverseMarkdown.Readability.Removal!>!
+ReverseMarkdown.Readability.ExtractionSource
+ReverseMarkdown.Readability.ExtractionSource.Body = 3 -> ReverseMarkdown.Readability.ExtractionSource
+ReverseMarkdown.Readability.ExtractionSource.Candidate = 1 -> ReverseMarkdown.Readability.ExtractionSource
+ReverseMarkdown.Readability.ExtractionSource.ContentSelector = 0 -> ReverseMarkdown.Readability.ExtractionSource
+ReverseMarkdown.Readability.ExtractionSource.Scoring = 2 -> ReverseMarkdown.Readability.ExtractionSource
+ReverseMarkdown.Readability.MainContent
+ReverseMarkdown.Readability.MainContent.Author.get -> string?
+ReverseMarkdown.Readability.MainContent.Description.get -> string?
+ReverseMarkdown.Readability.MainContent.Diagnostics.get -> ReverseMarkdown.Readability.ExtractionDiagnostics?
+ReverseMarkdown.Readability.MainContent.Document.get -> ReverseMarkdown.Dom.MarkdownDocument!
+ReverseMarkdown.Readability.MainContent.Domain.get -> string?
+ReverseMarkdown.Readability.MainContent.Favicon.get -> string?
+ReverseMarkdown.Readability.MainContent.Html.get -> string!
+ReverseMarkdown.Readability.MainContent.Image.get -> string?
+ReverseMarkdown.Readability.MainContent.Language.get -> string?
+ReverseMarkdown.Readability.MainContent.MainContent() -> void
+ReverseMarkdown.Readability.MainContent.Markdown.get -> string!
+ReverseMarkdown.Readability.MainContent.MetaTags.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+ReverseMarkdown.Readability.MainContent.Published.get -> string?
+ReverseMarkdown.Readability.MainContent.PublishedDate.get -> System.DateTimeOffset?
+ReverseMarkdown.Readability.MainContent.SchemaOrg.get -> System.Collections.Generic.IReadOnlyList<string!>!
+ReverseMarkdown.Readability.MainContent.SiteName.get -> string?
+ReverseMarkdown.Readability.MainContent.Source.get -> ReverseMarkdown.Readability.ExtractionSource
+ReverseMarkdown.Readability.MainContent.Text.get -> string!
+ReverseMarkdown.Readability.MainContent.Title.get -> string?
+ReverseMarkdown.Readability.MainContent.Url.get -> string?
+ReverseMarkdown.Readability.MainContent.WordCount.get -> int
+ReverseMarkdown.Readability.ReadabilityExtensions
+ReverseMarkdown.Readability.Removal
+ReverseMarkdown.Readability.Removal.Element.get -> string!
+ReverseMarkdown.Readability.Removal.Reason.get -> string!
+ReverseMarkdown.Readability.Removal.Step.get -> string!
+ReverseMarkdown.Readability.Removal.Text.get -> string!
+override ReverseMarkdown.Readability.ExtractionAttempt.ToString() -> string!
+override ReverseMarkdown.Readability.Removal.ToString() -> string!
+static ReverseMarkdown.Readability.ReadabilityExtensions.ExtractMainContent(this ReverseMarkdown.Converter! converter, string! html, ReverseMarkdown.Readability.ExtractOptions? options = null) -> ReverseMarkdown.Readability.MainContent!
