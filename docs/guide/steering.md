@@ -37,9 +37,14 @@ Some pages are not articles: issue threads, Q&A pages, forums, documentation pla
 scoring can treat their short posts as clutter. A site adapter knows one site's markup and hands
 back the content directly.
 
-One is built in: GitHub issues and pull requests come out as the description, then a "Comments"
-section with each comment quoted under its author and date. The page's author and date are those
-of the opening post. Set `BuiltInSiteAdapters` to `false` to turn built-in adapters off.
+Two are built in:
+
+| Adapter | Pages | What you get |
+|---|---|---|
+| `github` | Issues and pull requests on github.com | The description, then a "Comments" section with each comment quoted under its author and date. The author and date are those of the opening post. |
+| `substack` | Notes on substack.com, and posts (`/p/...`) on Substack subdomains and custom domains | A note's text and images, without the rest of the feed; its author is the person who wrote it. A post's body without share buttons, subscribe forms and related-post embeds. |
+
+Set `BuiltInSiteAdapters` to `false` to turn built-in adapters off.
 
 To write your own:
 

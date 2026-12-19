@@ -26,7 +26,7 @@ internal static class MainContentExtractor
     };
 
     // Tried after the caller's own adapters when ExtractOptions.BuiltInSiteAdapters is on.
-    private static readonly SiteAdapter[] BuiltInAdapters = [new Adapters.GitHubAdapter()];
+    private static readonly SiteAdapter[] BuiltInAdapters = [new Adapters.GitHubAdapter(), new Adapters.SubstackAdapter()];
 
     private sealed record Settings(bool Hidden, bool Exact, bool Partial, bool LowScore);
 
