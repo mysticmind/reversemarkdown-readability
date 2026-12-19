@@ -44,6 +44,12 @@ public class SampleTests
         "description: A practical tour of five caching strategies.\n---\n\n" + Body,
         Norm(ReadabilitySamples.FrontMatter()));
 
+    [Fact]
+    public void YamlFrontMatter_sample() => Assert.StartsWith(
+        "---\ntitle: \"Five Caching Strategies\"\nauthor: \"Priya Raman\"\npublished: \"2026-03-14T09:30:00Z\"\n" +
+        "url: \"https://blog.example.com/caching\"\ntags:\n  - \"clippings\"\n---\n\n" + Body,
+        Norm(ReadabilitySamples.YamlFrontMatter()));
+
     // Serves the sample page for any request, so the fetch sample runs without a network.
     private sealed class PageHandler : HttpMessageHandler
     {

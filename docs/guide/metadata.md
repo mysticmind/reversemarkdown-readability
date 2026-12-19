@@ -18,7 +18,27 @@ snippet: sample_readability_metadata
 | `SchemaOrg`, `MetaTags` | The raw JSON-LD blocks and meta tags, for anything else you need |
 | `Source`, `Diagnostics` | How the content was chosen, and why (see [Diagnostics](/guide/steering#diagnostics)) |
 
+## Front matter
+
 Flavors that write front matter (Pandoc and MultiMarkdown) include the title, author, date and
 description in it:
 
 snippet: sample_readability_frontmatter
+
+To get YAML front matter in any flavor, set `FrontMatter`. `FrontMatterFields` picks the page
+properties to write and their order, and `FrontMatterExtra` adds your own keys after them. A
+sequence of strings, such as tags, is written as a YAML list.
+
+snippet: sample_readability_yaml_frontmatter
+
+| Field | YAML key |
+|---|---|
+| `Title`, `Author`, `Published`, `Description` | `title`, `author`, `published`, `description` |
+| `Url` | `url`: the canonical URL, or `BaseUrl` when the page names none |
+| `SiteName`, `Domain`, `Image`, `Favicon`, `Language` | `site`, `domain`, `image`, `favicon`, `language` |
+| `WordCount` | `word_count` |
+
+The default fields are title, author, published, description and url. A field the page has no value
+for is left out. Strings are always double-quoted, so a title with a colon or quotes stays valid
+YAML. With `FrontMatter` on, Pandoc and MultiMarkdown write this block instead of their own. It is
+added to `Markdown` only; rendering `Document` again does not include it.

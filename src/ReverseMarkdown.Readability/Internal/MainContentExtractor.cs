@@ -88,9 +88,12 @@ internal static class MainContentExtractor
         // Extraction is for reading, so links and emphasis are always written as Markdown, even in
         // the CommonMark-based flavors that keep inline tags as raw HTML by default.
         var document = converter.Parse(contentHtml, new ParseOptions { MarkdownInline = true });
-        AddFrontMatter(document, metadata);
+        if (!options.FrontMatter)
+        {
+            AddFrontMatter(document, metadata);
+        }
 
-        return new MainContent
+        var result = new MainContent
         {
             Html = contentHtml,
             Document = document,
@@ -122,6 +125,17 @@ internal static class MainContentExtractor
                 }
                 : null,
         };
+
+        if (options.FrontMatter)
+        {
+            var newline = converter.Config.Formatting.OutputLineEnding;
+            var frontMatter = FrontMatterWriter.Write(result, options, newline);
+            result.Markdown = result.Markdown.Length == 0
+                ? frontMatter
+                : frontMatter + newline + result.Markdown;
+        }
+
+        return result;
     }
 
     // Flavors that write front matter (MultiMarkdown, Pandoc) pick these up; the others ignore them.

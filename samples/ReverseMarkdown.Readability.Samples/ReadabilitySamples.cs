@@ -153,6 +153,38 @@ public static class ReadabilitySamples
         return markdown;
     }
 
+    public static string YamlFrontMatter()
+    {
+        var html = Page;
+
+        #region sample_readability_yaml_frontmatter
+        // YAML front matter in any flavor, for Obsidian and other Markdown note apps.
+        var converter = new Converter(new Config { Flavor = Config.MarkdownFlavor.GitHub });
+
+        var options = new ExtractOptions
+        {
+            BaseUrl = new Uri("https://blog.example.com/caching"),
+            FrontMatter = true,
+            FrontMatterFields = [FrontMatterField.Title, FrontMatterField.Author, FrontMatterField.Published, FrontMatterField.Url],
+        };
+        options.FrontMatterExtra["tags"] = new[] { "clippings" };
+
+        var markdown = converter.ExtractMainContent(html, options).Markdown;
+        // ---
+        // title: "Five Caching Strategies"
+        // author: "Priya Raman"
+        // published: "2026-03-14T09:30:00Z"
+        // url: "https://blog.example.com/caching"
+        // tags:
+        //   - "clippings"
+        // ---
+        //
+        // Caching is the cheapest performance win most applications never fully use. Done well, it cuts latency and makes traffic spikes boring.
+        // ...
+        #endregion
+        return markdown;
+    }
+
     // Fetching takes an HttpClient so the sample runs offline in tests, against a fake handler.
     public static async Task<MainContent> FetchAndExtract(HttpClient http)
     {
