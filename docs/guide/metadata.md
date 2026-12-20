@@ -40,9 +40,10 @@ snippet: sample_readability_yaml_frontmatter
 | `WordCount` | `word_count` |
 
 The default fields are title, author, published, description and url. A field the page has no value
-for is left out. Strings are always double-quoted, so a title with a colon or quotes stays valid
-YAML. With `FrontMatter` on, Pandoc and MultiMarkdown write this block instead of their own. It is
-added to `Markdown` only; rendering `Document` again does not include it.
+for is left out, and when none has a value no block is written. Strings are always double-quoted,
+so a title with a colon or quotes stays valid YAML. With `FrontMatter` on, Pandoc and MultiMarkdown
+write this block instead of their own. The entries are in `Document.Meta.FrontMatter`, so rendering
+`Document` again includes the block; change or remove entries there before you render it.
 
 ## Media
 

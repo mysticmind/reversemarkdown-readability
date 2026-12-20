@@ -22,7 +22,9 @@ public sealed class MainContent
 
     /// <summary>
     /// The parsed Markdown DOM of the content, for reshaping or chunking before rendering again
-    /// with <see cref="Converter.Render(MarkdownDocument)"/>.
+    /// with <see cref="Converter.Render(MarkdownDocument)"/>. With <see cref="ExtractOptions.FrontMatter"/>
+    /// on, its <c>Meta.FrontMatter</c> holds the entries, so rendering it unchanged gives back
+    /// <see cref="Markdown"/>.
     /// </summary>
     public MarkdownDocument Document { get; internal set; } = null!;
 
