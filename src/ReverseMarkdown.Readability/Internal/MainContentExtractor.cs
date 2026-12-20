@@ -1024,13 +1024,19 @@ internal static class MainContentExtractor
             }
         }
 
-        if (placeholder)
+        if (!placeholder)
         {
-            var srcset = image.GetAttribute("srcset") ?? image.GetAttribute("data-srcset");
-            var best = LargestFromSrcset(srcset);
+            return;
+        }
+
+        // The lazy attributes come first: a lazy page often puts the same placeholder in srcset.
+        foreach (var attribute in new[] { "data-srcset", "data-lazy-srcset", "srcset" })
+        {
+            var best = LargestFromSrcset(image.GetAttribute(attribute));
             if (best is not null)
             {
                 image.SetAttribute("src", best);
+                return;
             }
         }
     }
@@ -1044,25 +1050,24 @@ internal static class MainContentExtractor
 
         string? best = null;
         var bestSize = -1.0;
-        foreach (var entry in srcset!.Split(','))
+        foreach (var (url, descriptor) in Srcset.Parse(srcset!))
         {
-            var parts = entry.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length == 0)
+            // An inline data: image is a placeholder, not the real source.
+            if (url.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
             {
                 continue;
             }
 
             var size = 1.0;
-            if (parts.Length > 1)
+            if (descriptor.Length > 0)
             {
-                var descriptor = parts[1];
                 double.TryParse(descriptor.TrimEnd('w', 'x', 'W', 'X'),
                     System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out size);
             }
 
             if (size > bestSize)
             {
-                best = parts[0];
+                best = url;
                 bestSize = size;
             }
         }
