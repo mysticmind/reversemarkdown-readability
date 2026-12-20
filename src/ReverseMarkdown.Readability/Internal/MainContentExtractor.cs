@@ -90,7 +90,7 @@ internal static class MainContentExtractor
 
         if (options.HeadingOffset != 0)
         {
-            ShiftHeadings(best.Content, options.HeadingOffset);
+            new HtmlPreprocessor().ShiftHeadings(options.HeadingOffset).Apply(best.Content);
         }
 
         if (options.OnBeforeConvert is { } beforeConvert)
@@ -114,7 +114,6 @@ internal static class MainContentExtractor
         {
             Html = contentHtml,
             Document = document,
-            Markdown = converter.Render(document),
             Text = DomUtil.Text(best.Content),
             WordCount = best.Words,
             Source = best.Source,
@@ -147,13 +146,11 @@ internal static class MainContentExtractor
 
         if (options.FrontMatter)
         {
-            var newline = converter.Config.Formatting.OutputLineEnding;
-            var frontMatter = FrontMatterWriter.Write(result, options, newline);
-            result.Markdown = result.Markdown.Length == 0
-                ? frontMatter
-                : frontMatter + newline + result.Markdown;
+            // ReverseMarkdown writes the block, in every flavor, in place of MultiMarkdown and Pandoc metadata.
+            FrontMatter.Fill(document.Meta.FrontMatter, result, options);
         }
 
+        result.Markdown = converter.Render(document);
         return result;
     }
 
@@ -1008,33 +1005,6 @@ internal static class MainContentExtractor
         RemoveEmptyBlocks(content);
         FlattenWrapperDivs(content);
         StripAttributes(content);
-    }
-
-    // AngleSharp cannot rename an element, so each heading is replaced by one at the new level.
-    private static void ShiftHeadings(IElement content, int offset)
-    {
-        foreach (var heading in content.QuerySelectorAll("h1, h2, h3, h4, h5, h6").ToList())
-        {
-            var level = Math.Min(6, Math.Max(1, heading.LocalName[1] - '0' + offset));
-            var name = "h" + level;
-            if (name == heading.LocalName)
-            {
-                continue;
-            }
-
-            var shifted = heading.Owner!.CreateElement(name);
-            foreach (var attribute in heading.Attributes.ToList())
-            {
-                shifted.SetAttribute(attribute.Name, attribute.Value);
-            }
-
-            while (heading.FirstChild is { } child)
-            {
-                shifted.AppendChild(child);
-            }
-
-            heading.Replace(shifted);
-        }
     }
 
     // Lazy-loading pages keep the real image in a data attribute and a placeholder in src.

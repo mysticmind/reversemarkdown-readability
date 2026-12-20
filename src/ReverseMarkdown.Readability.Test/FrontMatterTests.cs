@@ -126,6 +126,37 @@ public class FrontMatterTests
         Assert.Contains("---\r\n\r\nThe first paragraph", markdown);
     }
 
+    [Fact]
+    public void Document_carries_the_front_matter_so_rendering_it_again_gives_the_same_markdown()
+    {
+        var converter = Make(Config.MarkdownFlavor.GitHub);
+
+        var result = converter.ExtractMainContent(Page, new ExtractOptions { FrontMatter = true });
+
+        Assert.Equal("title", result.Document.Meta.FrontMatter[0].Key);
+        Assert.Equal(result.Markdown, converter.Render(result.Document));
+    }
+
+    [Fact]
+    public void No_fields_with_a_value_writes_no_block()
+    {
+        var markdown = Make(Config.MarkdownFlavor.GitHub)
+            .ExtractMainContent(Page, new ExtractOptions { FrontMatter = true, FrontMatterFields = [] })
+            .Markdown;
+
+        Assert.DoesNotContain("---", markdown);
+    }
+
+    [Fact]
+    public void Front_matter_alone_ends_at_the_closing_line()
+    {
+        var markdown = Make(Config.MarkdownFlavor.GitHub)
+            .ExtractMainContent("<html><head><title>Empty</title></head><body></body></html>", new ExtractOptions { FrontMatter = true })
+            .Markdown;
+
+        Assert.Equal("---\ntitle: \"Empty\"\n---", markdown);
+    }
+
     private static int CountOccurrences(string text, string value)
     {
         var count = 0;
