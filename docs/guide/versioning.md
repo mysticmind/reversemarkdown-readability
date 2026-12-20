@@ -30,7 +30,7 @@ Some of the public API uses types from the two libraries this package is built o
 
 These are part of this package's contract. A new major version of either library that changes
 those types means a new major version of this package. Minor and patch releases of both are
-picked up freely; the package asks for the lowest version it needs (ReverseMarkdown 6.5.0, which
+picked up freely; the package asks for the lowest version it needs (ReverseMarkdown 6.5.1, which
 brings AngleSharp 1.11.2 or later), so your application can use any newer 1.x release of
 AngleSharp.
 
