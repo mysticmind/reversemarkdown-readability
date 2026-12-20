@@ -26,7 +26,7 @@
     <!-- Built against the published ReverseMarkdown package. Raise this version when the
          extractor needs a newer core feature; Dependabot proposes core updates, and the corpus
          tests run on that PR. -->
-    <PackageReference Include="ReverseMarkdown" Version="6.5.0" />
+    <PackageReference Include="ReverseMarkdown" Version="6.5.1" />
     <PackageReference Include="Polyfill" Version="10.11.2" PrivateAssets="all" />
   </ItemGroup>
   <!-- The public API is listed in PublicAPI.Shipped.txt (released) and PublicAPI.Unshipped.txt
