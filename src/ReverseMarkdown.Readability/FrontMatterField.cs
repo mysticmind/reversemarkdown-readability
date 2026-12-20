@@ -12,7 +12,12 @@ public enum FrontMatterField
     /// <summary><c>author</c>: <see cref="MainContent.Author"/>.</summary>
     Author,
 
-    /// <summary><c>published</c>: <see cref="MainContent.Published"/>.</summary>
+    /// <summary>
+    /// <c>published</c>: <see cref="MainContent.PublishedDate"/> in ISO 8601, as a timestamp in the
+    /// page's own offset when the page gives a time of day (<c>2026-03-27T18:09:00-04:00</c>) and as
+    /// a date otherwise (<c>2026-03-27</c>); <see cref="MainContent.Published"/> as found when it is
+    /// not a recognizable date.
+    /// </summary>
     Published,
 
     /// <summary><c>description</c>: <see cref="MainContent.Description"/>.</summary>

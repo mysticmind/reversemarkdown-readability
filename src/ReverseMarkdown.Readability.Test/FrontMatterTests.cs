@@ -45,6 +45,24 @@ public class FrontMatterTests
         Assert.Equal(1, CountOccurrences(markdown, "author"));
     }
 
+    [Theory]
+    [InlineData("2026-03-14", "2026-03-14")]
+    [InlineData("March 14, 2026", "2026-03-14")]
+    [InlineData("2026-03-14T09:30:00+05:30", "2026-03-14T09:30:00+05:30")]
+    [InlineData("2026-03-14T23:30:00-08:00", "2026-03-14T23:30:00-08:00")]
+    [InlineData("2026-03-14T00:15:00.123Z", "2026-03-14T00:15:00Z")]
+    [InlineData("2026-03-14T09:30:00+00:00", "2026-03-14T09:30:00Z")]
+    [InlineData("2026-03-14T09:30", "2026-03-14T09:30:00Z")]
+    [InlineData("sometime last spring", "sometime last spring")]
+    public void Published_is_written_in_iso_8601_keeping_the_time_when_the_page_gives_one(string published, string expected)
+    {
+        var page = Page.Replace("content=\"2026-03-14\"", $"content=\"{published}\"");
+
+        var markdown = Make(Config.MarkdownFlavor.GitHub).ExtractMainContent(page, new ExtractOptions { FrontMatter = true }).Markdown;
+
+        Assert.Contains($"\npublished: \"{expected}\"\n", markdown);
+    }
+
     [Fact]
     public void Off_by_default_so_GitHub_writes_none()
     {

@@ -34,7 +34,8 @@ snippet: sample_readability_yaml_frontmatter
 
 | Field | YAML key |
 |---|---|
-| `Title`, `Author`, `Published`, `Description` | `title`, `author`, `published`, `description` |
+| `Title`, `Author`, `Description` | `title`, `author`, `description` |
+| `Published` | `published`: ISO 8601, a timestamp such as `2026-03-27T18:09:00-04:00` when the page gives a time and a date such as `2026-03-27` when it does not; the page's text when it is not a recognizable date |
 | `Url` | `url`: the canonical URL, or `BaseUrl` when the page names none |
 | `SiteName`, `Domain`, `Image`, `Favicon`, `Language` | `site`, `domain`, `image`, `favicon`, `language` |
 | `WordCount` | `word_count` |
