@@ -21,8 +21,6 @@ and archiving.
 - **Explainable:** a diagnostics log shows the element it chose and every element it removed, and why.
 - **Trim and Native AOT compatible:** targets netstandard2.0, net8.0, net9.0 and net10.0.
 
-> **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
-
 Full documentation: [mysticmind.github.io/reversemarkdown-readability](https://mysticmind.github.io/reversemarkdown-readability/).
 
 ## Install

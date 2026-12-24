@@ -8,8 +8,6 @@ It works like Firefox Reader View ([Readability](https://github.com/mozilla/read
 [AngleSharp](https://anglesharp.github.io/) and
 [ReverseMarkdown](https://www.nuget.org/packages/ReverseMarkdown/).
 
-> **Early version (0.x).** The API may change before 1.0, and extraction results improve between versions.
-
 Full documentation: [mysticmind.github.io/reversemarkdown-readability](https://mysticmind.github.io/reversemarkdown-readability/).
 
 ## Install
