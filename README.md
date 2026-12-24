@@ -48,6 +48,21 @@ Console.WriteLine(article.Published);
 Console.WriteLine(article.Markdown);
 ```
 
+## Sponsors
+
+Built and maintained in my spare time. [Sponsoring](https://github.com/sponsors/mysticmind) keeps it fast
+and up to date; Silver sponsors and above get their logo here.
+
+### Featured sponsor
+
+ReverseMarkdown.Readability is sponsored by [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship).
+
+[![Sponsor advertisement: Byteful, ethically sourced proxies, built in the UK. Use code REVERSEMD10 for 10% off.](https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/master/assets/sponsors/slot-1.png)](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=reversemarkdown_net_github_sponsorship)
+
+*Sponsored. Claims in the banner are Byteful's own.*
+
+**Your logo here?** [Become a sponsor](https://github.com/sponsors/mysticmind).
+
 ## What you get
 
 | Property | [Readability](https://github.com/mozilla/readability) (Firefox) | [Defuddle](https://github.com/kepano/defuddle) |
